@@ -9,7 +9,6 @@ import pages.AccountPage;
 import pages.LoginPage;
 import pages.MainPage;
 
-import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 public class AccountNavigationTest extends BaseTest {
@@ -48,9 +47,9 @@ public class AccountNavigationTest extends BaseTest {
         mainPage.clickAccountLink();
         AccountPage accountPage = new AccountPage(driver).waitUntilLoaded();
 
-        accountPage.clickConstructorLink();
+        MainPage returnedPage = accountPage.clickConstructorLink();
 
-        assertEquals("https://qa-stellarburgers.education-services.ru/", driver.getCurrentUrl());
+        assertTrue(returnedPage.isLoaded());
     }
 
     @Test
@@ -59,9 +58,9 @@ public class AccountNavigationTest extends BaseTest {
         mainPage.clickAccountLink();
         AccountPage accountPage = new AccountPage(driver).waitUntilLoaded();
 
-        accountPage.clickLogo();
+        MainPage returnedPage = accountPage.clickLogo();
 
-        assertEquals("https://qa-stellarburgers.education-services.ru/", driver.getCurrentUrl());
+        assertTrue(returnedPage.isLoaded());
     }
 
     @Test

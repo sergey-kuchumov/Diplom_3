@@ -2,6 +2,7 @@ package pages;
 
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -26,6 +27,16 @@ public class MainPage extends BasePage {
         navigateTo("/");
         wait.until(ExpectedConditions.presenceOfElementLocated(tabs));
         return this;
+    }
+
+    @Step("Проверяем, что открылась главная страница конструктора")
+    public boolean isLoaded() {
+        try {
+            wait.until(ExpectedConditions.presenceOfElementLocated(tabs));
+            return true;
+        } catch (TimeoutException e) {
+            return false;
+        }
     }
 
     @Step("Кликаем «Войти в аккаунт»")
